@@ -1,0 +1,157 @@
+--[[
+    GUI Project 7L8
+    * Executor คงเดิม
+    * ปรับชื่อ + Layout ตามรูป
+    * เพิ่มปุ่มโหลดสคริปต์จริง
+]]
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ถ้ามี GUI เดิมอยู่ให้ลบก่อน
+if playerGui:FindFirstChild("StigmaUltimate") then
+    playerGui.StigmaUltimate:Destroy()
+end
+
+-- สร้าง GUI หลัก
+local gui = Instance.new("ScreenGui", playerGui)
+gui.Name = "StigmaUltimate"
+
+-- กรอบใหญ่
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 800, 0, 400)
+frame.Position = UDim2.new(0.05, 0, 0.05, 0)
+frame.BackgroundColor3 = Color3.fromRGB(70,70,70)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+
+-- พื้นที่ TextBox (ซ้าย)
+local textbox = Instance.new("TextBox", frame)
+textbox.Size = UDim2.new(0, 600, 0, 320)
+textbox.Position = UDim2.new(0, 10, 0, 10)
+textbox.ClearTextOnFocus = false
+textbox.MultiLine = true
+textbox.Text = ""
+textbox.Font = Enum.Font.Legacy
+textbox.TextColor3 = Color3.new(0,0,0)
+textbox.BackgroundColor3 = Color3.new(1,1,1)
+textbox.TextSize = 12
+textbox.TextXAlignment = Enum.TextXAlignment.Left
+textbox.TextYAlignment = Enum.TextYAlignment.Top
+
+-- Label Project (ล่างซ้าย)
+local projectLabel = Instance.new("TextLabel", frame)
+projectLabel.Size = UDim2.new(0, 600, 0, 40)
+projectLabel.Position = UDim2.new(0, 10, 0, 340)
+projectLabel.BackgroundTransparency = 1
+projectLabel.Text = "Project 7L8 gui make by E00KIDD\nwelcome to 7L8 gui *Single executive *\nFollow me on TikTok: g00byd0lan.real ☑️"
+projectLabel.Font = Enum.Font.Legacy
+projectLabel.TextSize = 14
+projectLabel.TextColor3 = Color3.new(1,1,1)
+projectLabel.TextXAlignment = Enum.TextXAlignment.Left
+projectLabel.TextYAlignment = Enum.TextYAlignment.Top
+
+-- ฟังก์ชันสร้างปุ่ม
+local function createButton(text, posY, callback)
+    local btn = Instance.new("TextButton", frame)
+    btn.Size = UDim2.new(0, 160, 0, 70)
+    btn.Position = UDim2.new(0, 620, 0, posY)
+    btn.BackgroundColor3 = Color3.new(1,1,1)
+    btn.Text = text
+    btn.Font = Enum.Font.Legacy
+    btn.TextSize = 20
+    btn.TextColor3 = Color3.new(0,0,0)
+    btn.MouseButton1Click:Connect(callback)
+    return btn
+end
+
+-- Executor (คงเดิม)
+local execute = createButton("Executor", 10, function()
+    pcall(function()
+        loadstring(textbox.Text)()
+    end)
+end)
+
+-- ปุ่ม clean
+local clear = createButton("clean", 90, function()
+    textbox.Text = ""
+end)
+
+-- ปุ่ม c00lgui (กดแล้วโหลดสคริปต์จริง)
+local c00l = createButton("c00lgui txt.", 170, function()
+    local success, err = pcall(function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-c00lgui-Reborn-Rc7-by-v3rx-48261"))()
+    end)
+    if not success then
+        warn("Error executing c00lgui: " .. err)
+    end
+end)
+
+-- ปุ่ม 1x1x1x1 gui
+local x1 = createButton("1x1x1x1gui txt.", 250, function()
+    local success, err = pcall(function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-1x1x1x1-blue-gui-21876"))()
+    end)
+    if not success then
+        warn("Error executing 1x1x1x1 gui: " .. err)
+    end
+end)
+local gui = Instance.new("ScreenGui")
+gui.Name = "Young shelon gui update"
+gui.Parent = game.CoreGui
+
+local lel = Instance.new("ImageLabel")
+lel.Size = UDim2.new(0.0, 100, 0.0, 100)
+lel.Position = UDim2.new(-0.127000004, 0, 0.407999992, 0)
+lel.BackgroundColor3 = Color3.new(0, 0, 0)
+lel.ImageColor3 = Color3.new(1, 1, 1)
+lel.Image = "rbxassetid://105658322594603"
+lel.ImageTransparency = 0
+lel.Parent = gui
+
+lel.BackgroundTransparency = 1 
+
+local Ring = Instance.new("ImageLabel")
+Ring.Size = UDim2.new(1.0, 0, 1.0, 0)
+Ring.Position = UDim2.new(0.0, 0, 0.0, 0)
+Ring.BackgroundColor3 = Color3.new(0, 0, 0)
+Ring.ImageColor3 = Color3.new(1, 1, 1)
+Ring.Image = "rbxassetid://116623243345218"
+Ring.ImageTransparency = 0
+Ring.Parent = lel
+
+Ring.BackgroundTransparency = 1
+
+local Orbit = Instance.new("ImageLabel")
+Orbit.Size = UDim2.new(0.0, 21, 0.0, 21)
+Orbit.Position = UDim2.new(0.0, 0, 0.0, 10)
+Orbit.BackgroundColor3 = Color3.new(0, 0, 0)
+Orbit.ImageColor3 = Color3.new(1, 1, 1)
+Orbit.Image = "rbxassetid://72922316189654"
+Orbit.ImageTransparency = 0
+Orbit.Parent = Ring
+
+Orbit.BackgroundTransparency = 1
+
+lel:TweenPosition(UDim2.new(0.458, 0, 0.408, 0), "Out", "Linear", 0.4, false)
+wait(3)
+lel:TweenPosition(UDim2.new(0.0, 9, 0.0, 190), "Out", "Sine", 0.7, false)
+
+while wait() do
+Ring.Rotation = Ring.Rotation + 1
+Orbit.Rotation = Orbit.Rotation - 1
+end
+
+s = Instance.new("Sky")
+	s.Name = "SKY"
+	s.SkyboxBk = "http://www.roblox.com/asset/?id=77754108418638"
+	s.SkyboxDn = "http://www.roblox.com/asset/?id=77754108418638"
+	s.SkyboxFt = "http://www.roblox.com/asset/?id=77754108418638"
+	s.SkyboxLf = "http://www.roblox.com/asset/?id=77754108418638"
+	s.SkyboxRt = "http://www.roblox.com/asset/?id=77754108418638"
+	s.SkyboxUp = "http://www.roblox.com/asset/?id=77754108418638"
+	s.Parent = game.Lighting
+-- ปุ่ม R6 (ไว้เผื่อคุณจะใส่ลิงก์เอง)
+local r6 = createButton("R6 txt.", 330, function()
+    textbox.Text = "-- R6 script loaded"
+end)
